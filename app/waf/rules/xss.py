@@ -8,7 +8,7 @@ class XSSRule(BaseRule):
         super().__init__("Cross-Site Scripting Engine", "CRITICAL")
     
     def evaluate(self, context: RequestContext) -> bool:
-        xss_pattern = r"<script.*?>|<\/script>|javascript:|onerror=|onload=|html|<body>|<iframe|alert\(|confirm\(|prompt\("
+        xss_pattern = r"<script.*?>|<\/script>|javascript:|onerror=|onload=|<html|<body>|<iframe|alert\(|confirm\(|prompt\("
         for value in context.inputs.values():
             if re.search(xss_pattern, value, re.IGNORECASE):
                 raise MaliciousRequestException(

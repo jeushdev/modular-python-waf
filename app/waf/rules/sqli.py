@@ -8,7 +8,12 @@ class SQLInjectionRule(BaseRule):
         super().__init__("SQL Injection Engine", "CRITICAL")
     
     def evaluate(self, context: RequestContext) -> bool:
-        sqli_pattern = r"('|\b)(or|and)\b\s+\d+=\d+|'|--|\bunion\b|\bselect\b"
+        # A lone apostrophe or the word "select" is normal text, so require SQL context.
+        sqli_pattern = (
+            r"'\s*(or|and)\b|\b(or|and)\b\s+'?\d+'?\s*=\s*'?\d+"
+            r"|'\s*(--|#|;)|--\s*$|\bunion\b\s+(all\s+)?select\b"
+            r"|\bselect\b[\s\S]+\bfrom\b|;\s*(drop|delete|insert|update)\b"
+        )
         for value in context.inputs.values():
             if re.search(sqli_pattern, value, re.IGNORECASE):
                 raise MaliciousRequestException(
