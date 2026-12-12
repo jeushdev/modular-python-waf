@@ -73,11 +73,13 @@ cd modular-python-waf
 docker build -t ironclad-waf-engine .
 
 # 3. Boot the live secure microservice gateway
-docker run -p 5000:5000 ironclad-waf-engine
+docker run -p 127.0.0.1:5000:5000 -e DASHBOARD_PASSWORD=choose-one ironclad-waf-engine
 
 ```
 
 Now, navigate to `http://127.0.0.1:5000/` to open the attack simulator pad, launch a payload node, and refresh the dashboard to watch your security data live stream!
+
+The dashboard at `/admin/dashboard` asks for `DASHBOARD_PASSWORD` (any username) and stays closed if it is not set. This is a learning project that uses regex signatures; it is not a replacement for a production WAF.
 
 ---
 
